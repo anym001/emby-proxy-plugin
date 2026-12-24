@@ -62,7 +62,8 @@ missing, fix it there rather than adding a second copy here.
 
 * **`README.md` is the general description for end users**: what the plugin does and does not do,
   installing it, the settings table, what happens when the proxy is down, known limitations. No
-  decompiled code, no CI internals, no reasoning about .NET handler lifetimes.
+  decompiled code, no CI internals, no reasoning about .NET handler lifetimes. For its structure and
+  wording, follow the [README style](https://github.com/anym001/.github/blob/HEAD/docs/readme-style.md); CI checks it.
 * **`ARCHITECTURE.md` is the detailed description for anyone reading or changing the code**: the
   patch target, the verified SOCKS5 behaviour, why the proxy is dynamic and why the gate is a
   `DelegatingHandler`, the bypass rules, localization internals, building from source, the test
