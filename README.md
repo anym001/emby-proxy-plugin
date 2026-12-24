@@ -211,6 +211,8 @@ English. Pull requests with translations are welcome — see [CONTRIBUTING.md](C
 
 Bug reports, translations and pull requests are welcome. Start with
 [CONTRIBUTING.md](CONTRIBUTING.md).
+Please report security issues privately, as described in
+[SECURITY.md](https://github.com/anym001/.github/blob/HEAD/SECURITY.md).
 
 ## License
 
