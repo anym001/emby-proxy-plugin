@@ -1,11 +1,15 @@
 # Emby Proxy Router
 
-A minimal Emby Server plugin with exactly one job: route the outbound HTTP(S) traffic that the
-**Emby server core itself** initiates through a configurable proxy — HTTP, HTTPS or **SOCKS5**. All
-of that traffic goes through it; opting part of it out is something you configure. Media streaming
-and playback are a different kind of traffic entirely and are not covered — see below.
+[![Tests](https://img.shields.io/github/actions/workflow/status/anym001/emby-proxy-plugin/ci.yml?label=Tests)](https://github.com/anym001/emby-proxy-plugin/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/anym001/emby-proxy-plugin?label=Release)](https://github.com/anym001/emby-proxy-plugin/releases)
 
-## What this plugin does
+**Send your Emby server's own internet traffic through a proxy.** The plugin routes the HTTP(S)
+requests that the Emby server core itself makes through an HTTP, HTTPS or SOCKS5 proxy. All of that
+traffic goes through it; opting part of it out is something you configure. Media streaming and
+playback are a different kind of traffic entirely and are not covered.
+
+## Features
 
 * Routes the Emby core's HTTP clients through a proxy: metadata providers (TMDB, TVDB, …),
   remote image providers, subtitle downloads.
@@ -33,10 +37,13 @@ This is intentional — the point of the project is a single, auditable responsi
 * **No** circumvention of Emby's licence check. Licence traffic goes through the proxy like
   everything else; the plugin neither blocks it nor rewrites it.
 
-## Installation
+## Requirements
 
-Requires **Emby Server 4.9.5.0 or newer**. New Emby releases are checked against the plugin; one
-that breaks it gets an open issue in this repository.
+* **Emby Server 4.9.5.0 or newer**. New Emby releases are checked against the plugin; one that
+  breaks it gets an open issue in this repository.
+* An HTTP, HTTPS or SOCKS5 proxy.
+
+## Installation
 
 The Emby container usually maps a host directory to `/config`. Copy the plugin DLL into its
 `plugins` subfolder and restart the container.
@@ -194,18 +201,22 @@ English. Pull requests with translations are welcome — see [CONTRIBUTING.md](C
   address. Put `mb3admin.com`, `*.mb3admin.com` and `connect.emby.media` in the bypass list if that
   is not what you want.
 
-## Further reading
+## Documentation
 
-* [ARCHITECTURE.md](ARCHITECTURE.md) — how the plugin hooks into Emby, why it is built this way,
-  building from source, and CI.
-* [CONTRIBUTING.md](CONTRIBUTING.md) — reporting bugs, translations, pull requests.
+| Guide | What it covers |
+| --- | --- |
+| [Architecture](ARCHITECTURE.md) | How the plugin hooks into Emby, why it is built this way, building from source, CI |
+
+## Contributing
+
+Bug reports, translations and pull requests are welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Emby Proxy Router is released under the **GNU General Public License v3.0** (GPL-3.0). You may use,
-redistribute, and modify the software — but if you pass on a (modified) version, in source or as a
-compiled DLL, you must make the complete corresponding source available under the same license
-(GPL §6). The full text is in [`LICENSE`](LICENSE).
+[GPL-3.0](LICENSE). You may use, change and share Emby Proxy Router. If you pass on a modified
+version, in source or as a compiled DLL, you must publish its complete source code under the same
+license.
 
 `EmbyProxyRouter.dll` also contains [Harmony](https://github.com/pardeike/Harmony), which is MIT
 licensed. Its notice is in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and inside the DLL, so
@@ -215,4 +226,4 @@ Copyright (C) 2026 anym001
 
 ---
 
-Built with [Claude Code](https://claude.ai/code)
+Built with [Claude Code](https://claude.com/claude-code)
